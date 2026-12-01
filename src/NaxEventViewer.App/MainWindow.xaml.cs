@@ -551,7 +551,7 @@ public sealed partial class MainWindow : Window
         }
 
         var shown = _channelInfos.Where(i => !ChannelCatalog.WindowsLogs.Contains(i.Name, StringComparer.OrdinalIgnoreCase)
-            && (showAll || (!i.IsAnalyticOrDebug && i.RecordCount is not 0))
+            && (showAll || (!i.IsAnalyticOrDebug && i.RecordCount is not 0 && (i.Enabled || i.RecordCount is not null)))
             && (!filtering || i.Name.Contains(search, StringComparison.OrdinalIgnoreCase)));
         ChannelFolder tree = ChannelTree.Build(shown.Select(i => i.Name));
         _servicesFolder.Children.Clear();
@@ -739,22 +739,32 @@ public sealed partial class MainWindow : Window
         }
     }
 
-    /// <summary>Reads the number of events of a log again and updates both the tree and cached channel metadata.</summary>
-    private void RecountLog(string channel)
+    /// <summary>Reads the number of events of one or more logs again and updates the tree and cached channel metadata.</summary>
+    private void RecountLog(string channel) => RecountLogs([channel], hideEmpty: false);
+
+    private void RecountLogs(string[] channels, bool hideEmpty)
     {
-        Task.Run(() => ChannelCatalog.CountRecords(channel)).ContinueWith(task =>
+        if (channels.Length == 0) return;
+        Task.Run(() => channels.AsParallel().WithDegreeOfParallelism(4)
+            .Select(ch => (Channel: ch, Count: ChannelCatalog.CountRecords(ch))).ToArray()).ContinueWith(task =>
         {
             if (!task.IsCompletedSuccessfully) return;
             DispatcherQueue.TryEnqueue(() =>
             {
                 if (_closed) return;
-                long? updated = task.Result;
-                if (_channelInfos is not null)
+                bool anyBecameEmpty = false;
+                foreach (var (channel, updated) in task.Result)
                 {
-                    int index = _channelInfos.FindIndex(i => string.Equals(i.Name, channel, StringComparison.OrdinalIgnoreCase));
-                    if (index >= 0) _channelInfos[index] = _channelInfos[index] with { RecordCount = updated };
+                    if (_channelInfos is not null)
+                    {
+                        int index = _channelInfos.FindIndex(i => string.Equals(i.Name, channel, StringComparison.OrdinalIgnoreCase));
+                        if (index >= 0) _channelInfos[index] = _channelInfos[index] with { RecordCount = updated };
+                    }
+                    if (updated is 0) anyBecameEmpty = true;
+                    foreach (LogNode node in ChannelNodes(_roots, channel)) node.CountText = LogNode.FormatCount(updated);
                 }
-                foreach (LogNode node in ChannelNodes(_roots, channel)) node.CountText = LogNode.FormatCount(updated);
+                if (hideEmpty && anyBecameEmpty && ShowAllLogsBox.IsChecked != true)
+                    RebuildServicesTree();
             });
         }, TaskScheduler.Default);
     }
@@ -2277,7 +2287,7 @@ public sealed partial class MainWindow : Window
             }).ToArray());
             _clearRunning = false;
             ReopenIfCleared(logs);
-            foreach (LogSource log in logs) RecountLog(log.Path);
+            RecountLogs(logs.Select(l => l.Path).ToArray(), hideEmpty: true);
             ReportClear(request, logs, backups, backupFolder, failures);
         }
         catch (Exception ex)
@@ -2288,7 +2298,7 @@ public sealed partial class MainWindow : Window
             if (started)
             {
                 ReopenIfCleared(logs);
-                foreach (LogSource log in logs) RecountLog(log.Path);
+                RecountLogs(logs.Select(l => l.Path).ToArray(), hideEmpty: true);
             }
             ShowProblem(Loc.F("Clear_Unexpected", request.Name, ex.Message), offerAdmin: false);
         }
