@@ -41,7 +41,10 @@
   <data name="Problem_RestartAdmin" xml:space="preserve"><value>Restart as administrator</value></data>
   <data name="Problem_LeftOutOne" xml:space="preserve"><value>Windows only lets administrators read {0}, so that log is not included.</value></data>
   <data name="Problem_LeftOutMany" xml:space="preserve"><value>Windows only lets administrators read {0}, so those logs are not included.</value></data>
+  <data name="Problem_LeftOutOneDenied" xml:space="preserve"><value>Windows denied read access to {0} even with administrator rights, so that log is not included.</value></data>
+  <data name="Problem_LeftOutManyDenied" xml:space="preserve"><value>Windows denied read access to {0} even with administrator rights, so those logs are not included.</value></data>
   <data name="Problem_AdminOnly" xml:space="preserve"><value>Windows only lets administrators read {0}.</value></data>
+  <data name="Problem_ReadDenied" xml:space="preserve"><value>Windows denied read access to {0} even with administrator rights.</value></data>
   <data name="Problem_LiveFromNow" xml:space="preserve"><value>Live updates show new events from now on. Events written while the log was read may be missing until you press F5.</value></data>
   <data name="Problem_PressF5" xml:space="preserve"><value>{0} Press F5 to read the log again.</value></data>
   <data name="Problem_ListFailed" xml:space="preserve"><value>The list could not be updated. {0}</value></data>
@@ -115,6 +118,9 @@
   <data name="Clear_Done" xml:space="preserve"><value>{0} was cleared.</value></data>
   <data name="Clear_DoneWithCopy" xml:space="preserve"><value>{0} was cleared, and its events were saved to {1}.</value></data>
   <data name="Clear_NeedsAdmin" xml:space="preserve"><value>Windows only lets administrators clear {0}. Nothing was deleted.</value></data>
+  <data name="Clear_NeedsAdminLog" xml:space="preserve"><value>Windows only lets administrators clear {0}, so nothing was deleted from it.</value></data>
+  <data name="Clear_Protected" xml:space="preserve"><value>Windows does not allow clearing {0}, even with administrator rights. Nothing was deleted.</value></data>
+  <data name="Clear_ProtectedLog" xml:space="preserve"><value>Windows does not allow clearing {0}, even with administrator rights, so nothing was deleted from it.</value></data>
   <data name="Clear_Failed" xml:space="preserve"><value>The log could not be cleared, so nothing was deleted. {0}</value></data>
   <data name="Clear_StillReading" xml:space="preserve"><value>The log is still being read. Clear it once every event has been read.</value></data>
   <data name="Clear_Unexpected" xml:space="preserve"><value>Clearing {0} stopped with an unexpected error. Check the list to see whether the log was emptied. {1}</value></data>

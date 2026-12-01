@@ -41,7 +41,10 @@
   <data name="Problem_RestartAdmin" xml:space="preserve"><value>Als Administrator neu starten</value></data>
   <data name="Problem_LeftOutOne" xml:space="preserve"><value>Windows erlaubt nur Administratoren, {0} zu lesen, daher ist dieses Protokoll nicht enthalten.</value></data>
   <data name="Problem_LeftOutMany" xml:space="preserve"><value>Windows erlaubt nur Administratoren, {0} zu lesen, daher sind diese Protokolle nicht enthalten.</value></data>
+  <data name="Problem_LeftOutOneDenied" xml:space="preserve"><value>Windows hat den Lesezugriff auf {0} selbst mit Administratorrechten verweigert, daher ist dieses Protokoll nicht enthalten.</value></data>
+  <data name="Problem_LeftOutManyDenied" xml:space="preserve"><value>Windows hat den Lesezugriff auf {0} selbst mit Administratorrechten verweigert, daher sind diese Protokolle nicht enthalten.</value></data>
   <data name="Problem_AdminOnly" xml:space="preserve"><value>Windows erlaubt nur Administratoren, {0} zu lesen.</value></data>
+  <data name="Problem_ReadDenied" xml:space="preserve"><value>Windows hat den Lesezugriff auf {0} selbst mit Administratorrechten verweigert.</value></data>
   <data name="Problem_LiveFromNow" xml:space="preserve"><value>Die Liveanzeige zeigt neue Ereignisse ab jetzt. Ereignisse, die während des Lesens geschrieben wurden, fehlen möglicherweise, bis Sie F5 drücken.</value></data>
   <data name="Problem_PressF5" xml:space="preserve"><value>{0} Drücken Sie F5, um das Protokoll erneut zu lesen.</value></data>
   <data name="Problem_ListFailed" xml:space="preserve"><value>Die Liste konnte nicht aktualisiert werden. {0}</value></data>
@@ -115,6 +118,9 @@
   <data name="Clear_Done" xml:space="preserve"><value>{0} wurde geleert.</value></data>
   <data name="Clear_DoneWithCopy" xml:space="preserve"><value>{0} wurde geleert, und seine Ereignisse wurden in {1} gespeichert.</value></data>
   <data name="Clear_NeedsAdmin" xml:space="preserve"><value>Windows erlaubt nur Administratoren, {0} zu leeren. Es wurde nichts gelöscht.</value></data>
+  <data name="Clear_NeedsAdminLog" xml:space="preserve"><value>Windows erlaubt nur Administratoren, {0} zu leeren, daher wurde daraus nichts gelöscht.</value></data>
+  <data name="Clear_Protected" xml:space="preserve"><value>Windows erlaubt das Leeren von {0} selbst mit Administratorrechten nicht. Es wurde nichts gelöscht.</value></data>
+  <data name="Clear_ProtectedLog" xml:space="preserve"><value>Windows erlaubt das Leeren von {0} selbst mit Administratorrechten nicht, daher wurde daraus nichts gelöscht.</value></data>
   <data name="Clear_Failed" xml:space="preserve"><value>Das Protokoll konnte nicht geleert werden, daher wurde nichts gelöscht. {0}</value></data>
   <data name="Clear_StillReading" xml:space="preserve"><value>Das Protokoll wird noch gelesen. Leeren Sie es, sobald alle Ereignisse gelesen sind.</value></data>
   <data name="Clear_Unexpected" xml:space="preserve"><value>Das Leeren von {0} wurde durch einen unerwarteten Fehler abgebrochen. Prüfen Sie in der Liste, ob das Protokoll geleert wurde. {1}</value></data>

@@ -907,6 +907,7 @@ public sealed partial class MainWindow : Window
         LogTitle.Text = source.Kind == LogSourceKind.File ? Loc.F("Title_SavedFile", source.DisplayName)
             : source.Kind == LogSourceKind.ProblemsOverview ? Loc.F("Tree_OverviewRange", OverviewWindowLabel())
             : source.DisplayName;
+        ToolTipService.SetToolTip(LogTitle, LogTitle.Text);
         Title = $"{source.DisplayName} - Nax Event Viewer";
         SaveEvtxItem.IsEnabled = source.SupportsEvtxExport;
         // Only a single log on this PC can be cleared; a saved file or the overview cannot.
@@ -964,9 +965,16 @@ public sealed partial class MainWindow : Window
         _resumeBookmark = summary.NewestBookmark;
         RequestRebuild(keepScroll: true);
         if (summary.LeftOut.Count > 0)
-            ShowProblem(Loc.F(summary.LeftOut.Count == 1 ? "Problem_LeftOutOne" : "Problem_LeftOutMany", string.Join(", ", summary.LeftOut)), offerAdmin: !_isElevated);
+        {
+            string key = _isElevated
+                ? (summary.LeftOut.Count == 1 ? "Problem_LeftOutOneDenied" : "Problem_LeftOutManyDenied")
+                : (summary.LeftOut.Count == 1 ? "Problem_LeftOutOne" : "Problem_LeftOutMany");
+            ShowProblem(Loc.F(key, string.Join(", ", summary.LeftOut)), offerAdmin: !_isElevated);
+        }
         else if (summary.AccessDenied)
-            ShowProblem(Loc.F("Problem_AdminOnly", _source?.DisplayName), offerAdmin: !_isElevated);
+        {
+            ShowProblem(Loc.F(_isElevated ? "Problem_ReadDenied" : "Problem_AdminOnly", _source?.DisplayName), offerAdmin: !_isElevated);
+        }
         else if (summary.Problems.Count > 0)
             ShowProblem(string.Join(" ", summary.Problems.Distinct().Take(3)), offerAdmin: false);
 
@@ -2330,9 +2338,19 @@ public sealed partial class MainWindow : Window
                     keptPaths.Add(ex.KeptAt);
                     break;
                 case EventLogException ex:
-                    // Windows refused before deleting anything.
-                    refused.Add(ex.IsAccessDenied ? Loc.F("Clear_NeedsAdmin", logs[i].DisplayName)
-                        : request.IsFolder ? Loc.F("Clear_FailedLog", logs[i].DisplayName, ex.Message) : Loc.F("Clear_Failed", ex.Message));
+                    // Windows refused before deleting anything. When already running as administrator, the channel's
+                    // own permissions block clearing (for example Microsoft-Windows-LiveId/Operational is read-only).
+                    if (ex.IsAccessDenied)
+                    {
+                        string key = _isElevated
+                            ? (request.IsFolder ? "Clear_ProtectedLog" : "Clear_Protected")
+                            : (request.IsFolder ? "Clear_NeedsAdminLog" : "Clear_NeedsAdmin");
+                        refused.Add(Loc.F(key, logs[i].DisplayName));
+                    }
+                    else
+                    {
+                        refused.Add(request.IsFolder ? Loc.F("Clear_FailedLog", logs[i].DisplayName, ex.Message) : Loc.F("Clear_Failed", ex.Message));
+                    }
                     offerAdmin |= ex.IsAccessDenied && !_isElevated;
                     break;
                 case Exception ex:

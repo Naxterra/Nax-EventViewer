@@ -61,8 +61,11 @@ namespace NaxEventViewer.Core.Tests
         private static readonly string Root = Path.Combine(Path.GetTempPath(), "nax-eventviewer-tests-" + Environment.ProcessId);
         private static readonly Lazy<string> ApplicationCopy = new(() =>
         {
-            string path = Path.Combine(TempFolder("fixture"), "application.evtx");
-            EventExport.SaveEvtx(LogSource.ForChannel("Application"), path);
+            // Prefer Application, but fall back to System or PowerShell if Application was just cleared and has under 3 events.
+            string channel = new[] { "Application", "System", "Microsoft-Windows-PowerShell/Operational" }
+                .FirstOrDefault(c => (ChannelCatalog.CountRecords(c) ?? 0) >= 3) ?? "Application";
+            string path = Path.Combine(TempFolder("fixture"), "sample.evtx");
+            EventExport.SaveEvtx(LogSource.ForChannel(channel), path);
             return path;
         });
 
