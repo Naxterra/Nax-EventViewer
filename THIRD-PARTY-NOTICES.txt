@@ -1,6 +1,6 @@
-Third-party components in Nax Event Viewer
+Third-party components in Nax-EventViewer
 
-Nax Event Viewer includes the following components from other authors. As section 8 of the Nax Source-Available License says, they are not covered by that license; each stays under its own license, whose text follows. The list is taken from the published app and the texts from the packages the build used.
+Nax-EventViewer includes the following components from other authors. As section 8 of the Nax Source-Available License says, they are not covered by that license; each stays under its own license, whose text follows. The list is taken from the published app and the texts from the packages the build used.
 
 ====================================================================================================
 Microsoft.NETCore.App.Runtime.win-x64 11.0.0-rc.3.26522.148

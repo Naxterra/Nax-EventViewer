@@ -918,7 +918,7 @@ public sealed partial class MainWindow : Window
             : source.Kind == LogSourceKind.ProblemsOverview ? Loc.F("Tree_OverviewRange", OverviewWindowLabel())
             : source.DisplayName;
         ToolTipService.SetToolTip(LogTitle, LogTitle.Text);
-        Title = $"{source.DisplayName} - Nax Event Viewer";
+        Title = $"{source.DisplayName} - Nax-EventViewer";
         SaveEvtxItem.IsEnabled = source.SupportsEvtxExport;
         // Only a single log on this PC can be cleared; a saved file or the overview cannot.
         ClearButton.IsEnabled = source.Kind == LogSourceKind.Channel;

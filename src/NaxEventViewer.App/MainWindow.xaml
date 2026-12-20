@@ -5,7 +5,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="using:NaxEventViewer.App"
     xmlns:core="using:NaxEventViewer.Core"
-    Title="Nax Event Viewer">
+    Title="Nax-EventViewer">
 
     <Grid x:Name="Root" KeyboardAcceleratorPlacementMode="Hidden" AllowDrop="True" DragOver="Root_DragOver" Drop="Root_Drop">
         <Grid.RowDefinitions>
@@ -30,7 +30,7 @@
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
             <Image Source="ms-appx:///Assets/Nax-EventViewer.ico" Width="16" Height="16" VerticalAlignment="Center" />
-            <TextBlock Grid.Column="1" Text="Nax Event Viewer" VerticalAlignment="Center" Style="{StaticResource CaptionTextBlockStyle}" />
+            <TextBlock Grid.Column="1" Text="Nax-EventViewer" VerticalAlignment="Center" Style="{StaticResource CaptionTextBlockStyle}" />
             <TextBlock x:Name="ElevationText" Grid.Column="2" VerticalAlignment="Center" Visibility="Collapsed"
                        Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
         </Grid>

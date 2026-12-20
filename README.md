@@ -1,10 +1,10 @@
-# Nax Event Viewer
+# Nax-EventViewer
 
-Nax Event Viewer is a fast replacement for the Windows Event Viewer. It shows every log on the PC, opens saved .evtx files and never changes a log.
+Nax-EventViewer is a fast replacement for the Windows Event Viewer. It shows every log on the PC, opens saved .evtx files and never changes a log.
 
 ## Why it is faster
 
-The Windows Event Viewer formats the message of every event before it shows the list, and formatting is the slow part because each source's message resources must be loaded. Nax Event Viewer reads events in two passes. The first pass reads only the fixed fields (level, time, source, ID), which takes a fraction of a second even for tens of thousands of events, so the whole list appears at once. The second pass fills in the messages in the background, newest first, while the list is already usable.
+The Windows Event Viewer formats the message of every event before it shows the list, and formatting is the slow part because each source's message resources must be loaded. Nax-EventViewer reads events in two passes. The first pass reads only the fixed fields (level, time, source, ID), which takes a fraction of a second even for tens of thousands of events, so the whole list appears at once. The second pass fills in the messages in the background, newest first, while the list is already usable.
 
 Filtering and sorting run on the events in memory, so changing a filter is instant.
 
@@ -20,7 +20,7 @@ Filtering and sorting run on the events in memory, so changing a filter is insta
 - "Clear log" deletes all events of the open log after a confirmation whose default answer is Cancel. "Save and clear" saves the events to a .evtx file first, in the same step in which Windows empties the log. Right-clicking a folder in the log tree clears all of its logs the same way, and "Save and clear" then saves each log to its own file in a chosen folder. If moving a cleared log's backup fails, the app logs and shows every local recovery path in a modal dialog so no backup path is lost. The app never clears a log on its own, and Windows only lets administrators clear most logs.
 - Right-click menus: an event can be copied (row, full details, message or XML), and its event ID or source can be shown alone or hidden. A log can be opened, saved, cleared or have its name copied. A saved file can be removed from the list, have its path copied or be shown in its folder, and a folder can be expanded or collapsed with everything below it.
 - The interface is in English and German. It follows the Windows display language, and Settings > Language can choose one.
-- Settings > Replace Windows Event Viewer makes Windows open Nax Event Viewer in place of the Windows Event Viewer, from the Win+X menu and the `eventvwr` command. The Start menu entry under Windows Tools opens `eventvwr.msc` in the Microsoft Management Console and keeps opening the Windows Event Viewer. The option needs an installation for all users and asks once for administrator rights, and turning it off or uninstalling the app restores the Windows Event Viewer.
+- Settings > Replace Windows Event Viewer makes Windows open Nax-EventViewer in place of the Windows Event Viewer, from the Win+X menu and the `eventvwr` command. The Start menu entry under Windows Tools opens `eventvwr.msc` in the Microsoft Management Console and keeps opening the Windows Event Viewer. The option needs an installation for all users and asks once for administrator rights, and turning it off or uninstalling the app restores the Windows Event Viewer.
 
 The Security log and a few others can only be read by administrators. The app runs without administrator rights and offers to restart with them when a log needs it.
 

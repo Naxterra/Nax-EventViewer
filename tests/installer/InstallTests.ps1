@@ -1,10 +1,10 @@
 <#
 .SYNOPSIS
-Installs Nax Event Viewer silently for the current user into a temporary folder, checks what the installer put in
+Installs Nax-EventViewer silently for the current user into a temporary folder, checks what the installer put in
 place, uninstalls it and checks that nothing is left behind.
 
 .DESCRIPTION
-Run build-installer.ps1 first. The script refuses to run when Nax Event Viewer is already installed for the current
+Run build-installer.ps1 first. The script refuses to run when Nax-EventViewer is already installed for the current
 user, so it never touches a real installation. A crash log folder that already exists is moved aside during the
 test and restored afterwards. The test starts the installed app twice and closes it again. Prints one line per test
 and exits with the number of failed tests.
@@ -24,14 +24,14 @@ $uninstallKey = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\$appI
 $progIdKey = 'HKCU:\Software\Classes\NaxEventViewer.evtx'
 $openWithKey = 'HKCU:\Software\Classes\.evtx\OpenWithProgids'
 $evtxKey = 'HKCU:\Software\Classes\.evtx'
-$shortcut = Join-Path ([Environment]::GetFolderPath('Programs')) 'Nax Event Viewer.lnk'
-$desktopShortcut = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Nax Event Viewer.lnk'
+$shortcut = Join-Path ([Environment]::GetFolderPath('Programs')) 'Nax-EventViewer.lnk'
+$desktopShortcut = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Nax-EventViewer.lnk'
 $crashFolder = Join-Path $env:LOCALAPPDATA 'Nax-EventViewer'
 
-if (Test-Path $uninstallKey) { throw 'Nax Event Viewer is installed for this user. Uninstall it before running this test.' }
+if (Test-Path $uninstallKey) { throw 'Nax-EventViewer is installed for this user. Uninstall it before running this test.' }
 # Setup waits for every open window of the app to close, so with one open the silent installation below would refuse.
-if (Get-Process Nax-EventViewer -ErrorAction SilentlyContinue) { throw 'Nax Event Viewer is open. Close every window of it before running this test.' }
-if (Test-Path $desktopShortcut) { throw "A desktop shortcut named Nax Event Viewer already exists: $desktopShortcut" }
+if (Get-Process Nax-EventViewer -ErrorAction SilentlyContinue) { throw 'Nax-EventViewer is open. Close every window of it before running this test.' }
+if (Test-Path $desktopShortcut) { throw "A desktop shortcut named Nax-EventViewer already exists: $desktopShortcut" }
 $evtxKeyExistedBefore = Test-Path $evtxKey
 
 $installDir = Join-Path ([IO.Path]::GetTempPath()) ('nax-eventviewer-install-test-' + [Guid]::NewGuid().ToString('N'))

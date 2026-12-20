@@ -32,7 +32,7 @@
   <data name="Language_English" xml:space="preserve"><value>English</value></data>
   <data name="Language_German" xml:space="preserve"><value>Deutsch</value></data>
   <data name="Settings_Replace" xml:space="preserve"><value>Replace Windows Event Viewer</value></data>
-  <data name="Replace_On" xml:space="preserve"><value>Windows now opens Nax Event Viewer in place of the Windows Event Viewer from the Win+X menu and the eventvwr command. The Start menu entry under Windows Tools still opens the Windows Event Viewer.</value></data>
+  <data name="Replace_On" xml:space="preserve"><value>Windows now opens Nax-EventViewer in place of the Windows Event Viewer from the Win+X menu and the eventvwr command. The Start menu entry under Windows Tools still opens the Windows Event Viewer.</value></data>
   <data name="Replace_Off" xml:space="preserve"><value>The Windows Event Viewer opens again as before.</value></data>
   <data name="Replace_Other" xml:space="preserve"><value>{0} already replaces the Windows Event Viewer. Turn that off in that program first.</value></data>
   <data name="Replace_Cancelled" xml:space="preserve"><value>The administrator prompt was cancelled, so nothing was changed.</value></data>

@@ -1,4 +1,4 @@
-; Installer for Nax Event Viewer. Build it with build-installer.ps1, which publishes the app and passes
+; Installer for Nax-EventViewer. Build it with build-installer.ps1, which publishes the app and passes
 ; AppVersion and PublishDir to this script.
 
 #ifndef AppVersion
@@ -8,7 +8,7 @@
   #error PublishDir is not defined. Run build-installer.ps1 instead of compiling this script directly.
 #endif
 
-#define AppName "Nax Event Viewer"
+#define AppName "Nax-EventViewer"
 #define AppExe "Nax-EventViewer.exe"
 #define ProgId "NaxEventViewer.evtx"
 
@@ -91,6 +91,9 @@ Root: HKA; Subkey: "Software\Classes\{#ProgId}\shell\open\command"; ValueType: s
 [InstallDelete]
 ; The notices folder of earlier versions; THIRD-PARTY-NOTICES.txt now holds all notices in one file.
 Type: filesandordirs; Name: "{app}\licenses"
+; Remove shortcuts created under the pre-0.4.3 unhyphenated name during upgrades.
+Type: files; Name: "{autoprograms}\Nax Event Viewer.lnk"
+Type: files; Name: "{autodesktop}\Nax Event Viewer.lnk"
 
 [UninstallDelete]
 ; Copies of a whole log that a save interrupted by a crash left in the temporary folder of the user who uninstalls.

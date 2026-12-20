@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Publishes Nax Event Viewer as a self-contained x64 app and builds the installer with Inno Setup 7.
+Publishes Nax-EventViewer as a self-contained x64 app and builds the installer with Inno Setup 7.
 
 .DESCRIPTION
 The installer is written to artifacts\installer. The version comes from the app project unless -Version is given.
@@ -27,7 +27,7 @@ if (-not $Version) { throw "The app project has no <Version>." }
 $publishDir = Join-Path $root 'artifacts\publish\win-x64'
 if (Test-Path $publishDir) { Remove-Item $publishDir -Recurse -Force }
 
-Write-Host "Publishing Nax Event Viewer $Version"
+Write-Host "Publishing Nax-EventViewer $Version"
 dotnet publish $project -c Release -r win-x64 --self-contained -o $publishDir -p:Version=$Version -nologo -v q
 if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed with exit code $LASTEXITCODE." }
 # Without the .NET runtime in the folder, the app would only start on PCs that happen to have the same .NET installed.
@@ -48,9 +48,9 @@ $components = @(
 # One file with every component's name, version, copyright and full license and notice texts. It is installed next to
 # the app and kept in the repository root, where a change in the bundled packages shows up as a change to the file.
 $notices = [System.Collections.Generic.List[string]]::new()
-$notices.Add('Third-party components in Nax Event Viewer')
+$notices.Add('Third-party components in Nax-EventViewer')
 $notices.Add('')
-$notices.Add('Nax Event Viewer includes the following components from other authors. As section 8 of the Nax Source-Available License says, they are not covered by that license; each stays under its own license, whose text follows. The list is taken from the published app and the texts from the packages the build used.')
+$notices.Add('Nax-EventViewer includes the following components from other authors. As section 8 of the Nax Source-Available License says, they are not covered by that license; each stays under its own license, whose text follows. The list is taken from the published app and the texts from the packages the build used.')
 $rule = '=' * 100
 foreach ($component in $components) {
     $id, $componentVersion = $component.Split('/')
