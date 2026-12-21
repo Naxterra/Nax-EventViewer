@@ -54,7 +54,7 @@ The installer test installs the app silently into a temporary folder, checks wha
 
 ## License
 
-This software is under the Nax Source-Available License 1.0. You may install and use the official release builds, privately and at work, and you may read the source code. Modifying the software, redistributing it and selling it need the written permission of the owner. See [LICENSE](LICENSE).
+This software is under the Nax Source-Available License 1.1. You may install and use the official release builds, privately and at work, and you may read the source code. Modifying the software, redistributing it and selling it need the written permission of the owner. See [LICENSE](LICENSE).
 
 Versions published before this license, up to and including commit 2b65fb2, were published under the GNU General Public License, version 3, and remain available under it. Components from other authors that are bundled with the app, such as the .NET runtime and the Windows App SDK, keep their own licenses, which [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) lists in full.
 
