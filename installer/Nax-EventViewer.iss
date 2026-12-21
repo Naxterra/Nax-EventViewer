@@ -91,7 +91,7 @@ Root: HKA; Subkey: "Software\Classes\{#ProgId}\shell\open\command"; ValueType: s
 [InstallDelete]
 ; The notices folder of earlier versions; THIRD-PARTY-NOTICES.txt now holds all notices in one file.
 Type: filesandordirs; Name: "{app}\licenses"
-; Remove shortcuts created under the pre-0.4.3 unhyphenated name during upgrades.
+; Remove shortcuts created under the pre-0.4.4 unhyphenated name during upgrades.
 Type: files; Name: "{autoprograms}\Nax Event Viewer.lnk"
 Type: files; Name: "{autodesktop}\Nax Event Viewer.lnk"
 
